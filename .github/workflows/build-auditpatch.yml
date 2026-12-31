@@ -43,13 +43,11 @@ jobs:
           path: auditpatch/auditpatch.ko
           if-no-files-found: warn
 
-      - name: Commit .ko back to repo
+      - name: Dump ko base64 to summary
         run: |
-          set -e
-          git config user.email ci@local
-          git config user.name ci
-          mkdir -p prebuilt
-          cp auditpatch/auditpatch.ko prebuilt/auditpatch_android14-6.1_arm64.ko
-          git add -f prebuilt/auditpatch_android14-6.1_arm64.ko
-          git commit -m "ci: auditpatch.ko (android14-6.1 arm64) [skip ci]" || true
-          git push origin HEAD:master
+          echo "## auditpatch.ko (android14-6.1 arm64)" >> $GITHUB_STEP_SUMMARY
+          echo "SIZE=$(stat -c %s auditpatch/auditpatch.ko)" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          base64 -w0 auditpatch/auditpatch.ko >> $GITHUB_STEP_SUMMARY
+          echo >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
