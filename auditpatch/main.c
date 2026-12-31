@@ -111,3 +111,5 @@ MODULE_DESCRIPTION("Replace sensitive SELinux contexts in audit logs (kprobe)");
 /* retrigger 2 */
 
 /* retrigger 3: base64 to summary */
+
+/* retrigger 4 */
