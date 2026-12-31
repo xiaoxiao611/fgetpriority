@@ -1,0 +1,41 @@
+name: Build auditpatch
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'auditpatch/**'
+
+jobs:
+  build:
+    name: Build auditpatch (android14-6.1)
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/ylarod/ddk:android14-6.1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build for android14-6.1
+        run: |
+          cd auditpatch
+          export KDIR=$KERNEL_SRC
+          { make -f Makefile.ddk modules; } 2>&1 | tee build.log
+          llvm-strip -d auditpatch.ko || true
+          ls -l auditpatch.ko
+          strings auditpatch.ko | grep -m1 '^vermagic=' || true
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditpatch-buildlog
+          path: auditpatch/build.log
+          if-no-files-found: warn
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditpatch_arm64.ko
+          path: auditpatch/auditpatch.ko
+          if-no-files-found: warn
