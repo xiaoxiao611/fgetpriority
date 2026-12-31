@@ -52,4 +52,4 @@ jobs:
           cp auditpatch/auditpatch.ko prebuilt/auditpatch_android14-6.1_arm64.ko
           git add -f prebuilt/auditpatch_android14-6.1_arm64.ko
           git commit -m "ci: auditpatch.ko (android14-6.1 arm64) [skip ci]" || true
-          git push
+          git push origin HEAD:master

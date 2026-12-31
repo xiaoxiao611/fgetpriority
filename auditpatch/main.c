@@ -107,3 +107,5 @@ MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("Replace sensitive SELinux contexts in audit logs (kprobe)");
 
 /* retrigger: commit .ko back to repo (124d2bc workflow) */
+
+/* retrigger 2 */
